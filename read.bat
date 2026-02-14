@@ -1,2 +1,2 @@
 @echo off
-python "C:/BatPack/read.py" %*
+python "C:/Windows/read.py" %*
