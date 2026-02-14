@@ -1,0 +1,49 @@
+# read-cli-scanner
+
+A command-line tool for generating and copying file structure representations of directories.
+
+## Features
+
+-   Display folder structure with tree formatting
+-   Configuration file support (.readin, .conf, .config, .ini)
+-   Copy structure to clipboard automatically
+-   Show/hide hidden files and folders
+-   Ignore specific files, folders, and extensions
+-   .gitignore support for automatic exclusion patterns
+-   Mask usernames in displayed paths
+
+## Installation
+
+Place `read.bat` in your PATH or run directly with Python.
+
+## Usage
+
+```bash
+read [-d] [-c] [-p PATH] [-i ITEMS...] [-sh] [-hu] [-gi]
+```
+
+### Options
+
+-   `-d, --default` - Use default config (ignore config files)
+-   `-c, --copy` - Copy generated structure to clipboard
+-   `-p, --path PATH` - Directory to read (default: current directory)
+-   `-i, --ignore ITEMS...` - Files/folders/extensions to ignore
+-   `-sh, --show-hidden` - Display hidden files and folders
+-   `-hu, --hide-user` - Mask username in paths
+-   `-gi, --gitignore` - Apply .gitignore patterns
+
+## Configuration
+
+Create a `.readin` file in your project root:
+
+```ini
+[readin]
+path = .
+ignore = .git, __pycache__, *.pyc, node_modules
+copy = true
+showhidden = false
+hideuser = false
+gitignore = true
+```
+
+Configuration file settings are overridden by command-line arguments.
